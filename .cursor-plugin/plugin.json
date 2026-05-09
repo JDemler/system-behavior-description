@@ -1,0 +1,11 @@
+{
+    "name": "system-behavior-description",
+    "description": "Agent skills implementing System Behavior Description Driven Development (SBDDD)",
+    "version": "0.0.1",
+    "license": "MIT",
+    "author": {
+      "name": "Jakob Demler"
+    },
+    "keywords": ["system-behavior-description", "sbd", "sbddd", "language native development"],
+    "skills": "./skills/"
+  }

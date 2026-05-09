@@ -1,0 +1,8 @@
+{
+    "name": "system-behavior-description",
+    "description": "Agent skills implementing System Behavior Description Driven Development (SBDDD)",
+    "version": "0.0.1",
+    "author": {
+      "name": "Jakob Demler"
+    }
+  }
