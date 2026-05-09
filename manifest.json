@@ -1,0 +1,29 @@
+{
+  "name": "system-behavior-description",
+  "version": "0.1.0",
+  "description": "Agent skills and templates for maintaining System Behavior Descriptions.",
+  "guide": "SBD.md",
+  "skills": [
+    "sbd-reducer",
+    "sbd-reconciler",
+    "sbd-debugger",
+    "change-intent-reconciler",
+    "reverse-reconciliation"
+  ],
+  "templates": [
+    "templates/sbd/example-system"
+  ],
+  "targets": {
+    "cursor": {
+      "project": ".cursor/skills",
+      "global": "~/.cursor/skills"
+    },
+    "claude": {
+      "project": ".claude/skills",
+      "global": "~/.claude/skills"
+    },
+    "codex": {
+      "global": "~/.codex/skills"
+    }
+  }
+}
