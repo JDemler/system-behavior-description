@@ -2,7 +2,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sbd_status.cli import collect_slices, render_report
+from sbd_status.cli import (
+    collect_size_report,
+    collect_slices,
+    render_report,
+    render_size_report,
+)
 
 
 class StatusReportTest(unittest.TestCase):
@@ -83,6 +88,51 @@ status:
             report = render_report(collect_slices(root / "sbd"))
 
             self.assertEqual(report, "Everything in the SBD is marked implemented.")
+
+    def test_reports_size_metrics_for_sbd_and_referenced_implementation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(
+                root / "sbd" / "core.md",
+                """---
+type: sbd-slice
+title: Core
+status:
+  implementation:
+    status: implemented
+    files:
+      - ../src/core.py
+      - ../src/core.py
+      - ../src/missing.py
+---
+
+# Core
+
+## Behavior: Existing
+""",
+            )
+            write(
+                root / "src" / "core.py",
+                """def a():
+    return 1
+
+def b():
+    return 2
+""",
+            )
+
+            report = render_size_report(
+                collect_size_report(collect_slices(root / "sbd"))
+            )
+
+            self.assertIn("Size metrics:", report)
+            self.assertIn("SBD: 13 LOC,", report)
+            self.assertIn("Implementation: 4 LOC,", report)
+            self.assertIn("across 1 file", report)
+            self.assertIn("Ratio: 0.3x LOC", report)
+            self.assertIn("10x target: not met by LOC", report)
+            self.assertIn("Missing implementation files:", report)
+            self.assertIn("missing.py", report)
 
 
 def write(path: Path, content: str) -> None:

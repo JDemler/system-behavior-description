@@ -70,6 +70,25 @@ contains reported not-implemented behavior, the command prints:
 Everything in the SBD is marked implemented.
 ```
 
+## Behavior: Size Metrics Compare SBD To Implementation
+
+When invoked with `--size`, the command reports nonblank LOC and byte counts for
+the scanned SBD Markdown files and for implementation files referenced by
+`status.implementation.files`.
+
+Implementation file paths are resolved relative to the SBD file that references
+them.
+
+Each implementation file is counted at most once, even when multiple SBD files
+reference it.
+
+The size report includes implementation-to-SBD ratios for LOC and bytes.
+
+The report states whether each ratio meets the 10x target.
+
+Referenced implementation files that cannot be read are listed as missing and do
+not contribute to implementation totals.
+
 ## Behavior: Filesystem Errors Produce A Non-Zero Exit
 
 When scanning fails because the target path cannot be read, the command prints an
