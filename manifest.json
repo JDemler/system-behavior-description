@@ -13,6 +13,9 @@
   "templates": [
     "templates/sbd/example-system"
   ],
+  "tools": [
+    "tools/sbd-status"
+  ],
   "targets": {
     "cursor": {
       "project": ".cursor/skills",

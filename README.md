@@ -14,6 +14,7 @@ relationships where they help.
 - `skills/`: portable agent skills that know how to reduce, reconcile, debug,
   and extend an SBD.
 - `templates/`: starter SBD files for a new system.
+- `tools/sbd-status/`: Python CLI for reporting unimplemented SBD behavior.
 - `install.sh`: installs or symlinks the skills into Cursor, Claude, or Codex
   skill directories.
 - `manifest.json`: package metadata for future tooling.
@@ -56,3 +57,18 @@ cp -R templates/sbd/example-system sbd/my-system
 ```
 
 Then replace the template text with the intended system behavior.
+
+## Status Tool
+
+Run the Python status tool directly:
+
+```bash
+python tools/sbd-status/sbd-status --dir sbd
+```
+
+Or install it as a command:
+
+```bash
+python -m pip install tools/sbd-status
+sbd-status --dir sbd
+```

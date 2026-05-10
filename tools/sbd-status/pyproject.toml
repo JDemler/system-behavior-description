@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sbd-status"
+version = "0.1.0"
+description = "Report unimplemented behavior in a System Behavior Description tree."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+sbd-status = "sbd_status.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
