@@ -7,6 +7,8 @@ description: Reconciles a System Behavior Description (SBD) against an implement
 
 Read `SBD.md`, then read the relevant files in `sbd/` and the implementation.
 
+When during the implementation some ambiguities are resolved, also update the sbd.
+
 Reconcile in this order:
 
 1. Understand the intended behavior or constraint in the SBD.
