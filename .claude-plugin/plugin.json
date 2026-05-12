@@ -1,6 +1,6 @@
 {
-    "name": "system-behavior-description",
-    "description": "Agent skills implementing System Behavior Description Driven Development (SBDDD)",
+    "name": "manifest-driven-development",
+    "description": "Agent skills for Manifest-Driven Development (MDD)",
     "version": "0.0.1",
     "author": {
       "name": "Jakob Demler"

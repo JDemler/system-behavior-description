@@ -1,11 +1,11 @@
 {
-    "name": "system-behavior-description",
+    "name": "manifest-driven-development",
     "version": "0.0.1",
-    "description": "Agent skills implementing System Behavior Description Driven Development (SBDDD)",
+    "description": "Agent skills for Manifest-Driven Development (MDD)",
     "author": {
       "name": "Jakob Demler"
     },
     "license": "MIT",
-    "keywords": ["system-behavior-description", "sbd", "sbddd", "language native development"],
+    "keywords": ["manifest-driven-development", "mdd", "language native development"],
     "skills": "./skills/"
   }

@@ -30,7 +30,7 @@ class FileSize:
 
 @dataclass(frozen=True)
 class SizeReport:
-    sbd: FileSize
+    mdd: FileSize
     implementation: FileSize
     missing_implementation_files: tuple[Path, ...] = ()
 
@@ -127,7 +127,7 @@ def render_report(slices: Sequence[Slice]) -> str:
     ]
 
     if not not_implemented and not partial:
-        return "Everything in the SBD is marked implemented."
+        return "Everything in the MDD is marked implemented."
 
     output: list[str] = []
     if not_implemented:
@@ -149,7 +149,7 @@ def render_report(slices: Sequence[Slice]) -> str:
 
 
 def collect_size_report(slices: Sequence[Slice]) -> SizeReport:
-    sbd_size = measure_files(unique_paths(item.path for item in slices))
+    mdd_size = measure_files(unique_paths(item.path for item in slices))
     implementation_paths = unique_paths(
         path for item in slices for path in item.implementation_files
     )
@@ -158,7 +158,7 @@ def collect_size_report(slices: Sequence[Slice]) -> SizeReport:
     missing_paths = tuple(path for path in implementation_paths if not path.is_file())
 
     return SizeReport(
-        sbd=sbd_size,
+        mdd=mdd_size,
         implementation=measure_files(existing_paths),
         missing_implementation_files=missing_paths,
     )
@@ -193,18 +193,18 @@ def measure_files(paths: Iterable[Path]) -> FileSize:
 def render_size_report(report: SizeReport) -> str:
     output = [
         "Size metrics:",
-        f"  SBD: {report.sbd.loc} LOC, {report.sbd.byte_count} bytes across "
-        f"{format_file_count(report.sbd.file_count)}",
+        f"  MDD: {report.mdd.loc} LOC, {report.mdd.byte_count} bytes across "
+        f"{format_file_count(report.mdd.file_count)}",
         "  Implementation: "
         f"{report.implementation.loc} LOC, {report.implementation.byte_count} bytes "
         f"across {format_file_count(report.implementation.file_count)}",
         "  Ratio: "
-        f"{format_ratio(report.implementation.loc, report.sbd.loc)} LOC, "
-        f"{format_ratio(report.implementation.byte_count, report.sbd.byte_count)} bytes "
-        "(implementation / SBD)",
+        f"{format_ratio(report.implementation.loc, report.mdd.loc)} LOC, "
+        f"{format_ratio(report.implementation.byte_count, report.mdd.byte_count)} bytes "
+        "(implementation / MDD)",
         "  10x target: "
-        f"{format_target(report.implementation.loc, report.sbd.loc)} by LOC, "
-        f"{format_target(report.implementation.byte_count, report.sbd.byte_count)} "
+        f"{format_target(report.implementation.loc, report.mdd.loc)} by LOC, "
+        f"{format_target(report.implementation.byte_count, report.mdd.byte_count)} "
         "by bytes",
     ]
 
@@ -238,17 +238,17 @@ def format_target(numerator: int, denominator: int) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Report unimplemented behavior in an SBD tree."
+        description="Report unimplemented behavior in an MDD tree."
     )
     parser.add_argument(
         "--dir",
-        default="sbd",
-        help="root directory to scan for SBD .md files",
+        default="mdd",
+        help="root directory to scan for MDD .md files",
     )
     parser.add_argument(
         "--size",
         action="store_true",
-        help="include SBD and implementation LOC/byte size metrics",
+        help="include MDD and implementation LOC/byte size metrics",
     )
     return parser
 

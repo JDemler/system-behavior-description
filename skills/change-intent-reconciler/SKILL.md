@@ -1,6 +1,6 @@
 ---
 name: change-intent-reconciler
-description: Reconciles a proposed ChangeIntent against a System Behavior Description (SBD). Use when deciding whether a desired behavior change is already covered, conflicts, or can be integrated into sbd/.
+description: Reconciles a proposed ChangeIntent against a Manifest-Driven Development (MDD). Use when deciding whether a desired behavior change is already covered, conflicts, or can be integrated into mdd/.
 ---
 
 # Change Intent Reconciler
@@ -11,8 +11,8 @@ intent in the commit message body.
 
 Process:
 
-1. Read `SBD.md` to understand the SBD format.
-2. Read the relevant files in `sbd/`.
+1. Read `MDD.md` to understand the MDD format.
+2. Read the relevant files in `mdd/`.
 3. Understand the ChangeIntent and ask clarifying questions if it is ambiguous.
 4. Classify the outcome as `Already Implemented`, `Conflicting`, or `Integratable`.
 
@@ -23,13 +23,13 @@ cover the ChangeIntent.
 
 ## Conflicting
 
-List the SBD files or sections that conflict with the ChangeIntent and offer a
+List the MDD files or sections that conflict with the ChangeIntent and offer a
 way to resolve the conflict.
 
 ## Integratable
 
-Integrate the ChangeIntent into the SBD. If the behavior is intended but not
-implemented yet, add it under `# Not Implemented` in the relevant SBD file.
+Integrate the ChangeIntent into the MDD. If the behavior is intended but not
+implemented yet, add it under `# Not Implemented` in the relevant MDD file.
 
-Do not update a persisted ChangeIntent status. Update SBD status and evidence
+Do not update a persisted ChangeIntent status. Update MDD status and evidence
 only where appropriate.

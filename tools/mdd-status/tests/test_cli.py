@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sbd_status.cli import (
+from mdd_status.cli import (
     collect_size_report,
     collect_slices,
     render_report,
@@ -15,9 +15,9 @@ class StatusReportTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write(
-                root / "sbd" / "payments.md",
+                root / "mdd" / "payments.md",
                 """---
-type: sbd-slice
+type: mdd-slice
 title: Payments
 status:
   implementation:
@@ -28,7 +28,7 @@ status:
 """,
             )
 
-            report = render_report(collect_slices(root / "sbd"))
+            report = render_report(collect_slices(root / "mdd"))
 
             self.assertIn("Slices not implemented:", report)
             self.assertIn("  - Payments [not-implemented]", report)
@@ -37,9 +37,9 @@ status:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write(
-                root / "sbd" / "gameplay.md",
+                root / "mdd" / "gameplay.md",
                 """---
-type: sbd-slice
+type: mdd-slice
 title: Gameplay
 status:
   implementation:
@@ -58,7 +58,7 @@ status:
 """,
             )
 
-            report = render_report(collect_slices(root / "sbd"))
+            report = render_report(collect_slices(root / "mdd"))
 
             self.assertIn(
                 "Behaviors marked not implemented inside implemented slices:",
@@ -72,9 +72,9 @@ status:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write(
-                root / "sbd" / "core.md",
+                root / "mdd" / "core.md",
                 """---
-type: sbd-slice
+type: mdd-slice
 title: Core
 status:
   implementation:
@@ -85,17 +85,17 @@ status:
 """,
             )
 
-            report = render_report(collect_slices(root / "sbd"))
+            report = render_report(collect_slices(root / "mdd"))
 
-            self.assertEqual(report, "Everything in the SBD is marked implemented.")
+            self.assertEqual(report, "Everything in the MDD is marked implemented.")
 
-    def test_reports_size_metrics_for_sbd_and_referenced_implementation(self) -> None:
+    def test_reports_size_metrics_for_mdd_and_referenced_implementation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write(
-                root / "sbd" / "core.md",
+                root / "mdd" / "core.md",
                 """---
-type: sbd-slice
+type: mdd-slice
 title: Core
 status:
   implementation:
@@ -122,11 +122,11 @@ def b():
             )
 
             report = render_size_report(
-                collect_size_report(collect_slices(root / "sbd"))
+                collect_size_report(collect_slices(root / "mdd"))
             )
 
             self.assertIn("Size metrics:", report)
-            self.assertIn("SBD: 13 LOC,", report)
+            self.assertIn("MDD: 13 LOC,", report)
             self.assertIn("Implementation: 4 LOC,", report)
             self.assertIn("across 1 file", report)
             self.assertIn("Ratio: 0.3x LOC", report)

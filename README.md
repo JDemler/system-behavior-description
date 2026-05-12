@@ -1,20 +1,20 @@
-# System Behavior Description Agent Pack
+# Manifest-Driven Development Agent Pack
 
-This pack contains the System Behavior Description (SBD) guide, reusable agent
+This pack contains the Manifest-Driven Development (MDD) guide, reusable agent
 skills, and starter templates for maintaining an implementation-aligned
 description of a software system.
 
-SBD is intentionally lightweight: simple systems should be readable as plain
+MDD is intentionally lightweight: simple systems should be readable as plain
 Markdown, while complex systems can add status, evidence, and cross-file
 relationships where they help.
 
 ## Contents
 
-- `SBD.md`: the SBD authoring guide and format reference.
+- `MDD.md`: the MDD authoring guide and format reference.
 - `skills/`: portable agent skills that know how to reduce, reconcile, debug,
-  and extend an SBD.
-- `templates/`: starter SBD files for a new system.
-- `tools/sbd-status/`: Python CLI for reporting unimplemented SBD behavior.
+  and extend an MDD.
+- `templates/`: starter MDD files for a new system.
+- `tools/mdd-status/`: Python CLI for reporting unimplemented MDD behavior.
 - `install.sh`: installs or symlinks the skills into Cursor, Claude, or Codex
   skill directories.
 - `manifest.json`: package metadata for future tooling.
@@ -46,14 +46,14 @@ sh install.sh cursor --project /path/to/project --link
 - Claude global skills: `~/.claude/skills/`
 - Codex global skills: `~/.codex/skills/`
 
-## Start A New SBD
+## Start A New MDD
 
-Copy `SBD.md` into the target repository and create an `sbd/` directory from the
+Copy `MDD.md` into the target repository and create an `mdd/` directory from the
 template:
 
 ```bash
-mkdir -p sbd
-cp -R templates/sbd/example-system sbd/my-system
+mkdir -p mdd
+cp -R templates/mdd/example-system mdd/my-system
 ```
 
 Then replace the template text with the intended system behavior.
@@ -63,12 +63,12 @@ Then replace the template text with the intended system behavior.
 Run the Python status tool directly:
 
 ```bash
-python tools/sbd-status/sbd-status --dir sbd
+python tools/mdd-status/mdd-status --dir mdd
 ```
 
 Or install it as a command:
 
 ```bash
-python -m pip install tools/sbd-status
-sbd-status --dir sbd
+python -m pip install tools/mdd-status
+mdd-status --dir mdd
 ```

@@ -1,5 +1,5 @@
 ---
-type: sbd-slice
+type: mdd-slice
 title: Core Behavior
 realizes: ./intent.md
 status: optional

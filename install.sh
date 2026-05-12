@@ -10,7 +10,7 @@ Usage:
   sh install.sh claude --global [--link]
   sh install.sh codex --global [--link]
 
-Installs SBD skills into the selected agent skill directory.
+Installs MDD skills into the selected agent skill directory.
 EOF
 }
 
@@ -78,4 +78,4 @@ for skill in "$skills_dir"/*; do
   fi
 done
 
-echo "Installed SBD skills to $dest ($mode)."
+echo "Installed MDD skills to $dest ($mode)."

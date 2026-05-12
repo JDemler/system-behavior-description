@@ -1,8 +1,8 @@
-# System Behavior Description (SBD)
+# Manifest-Driven Development (MDD)
 
 > "Simple things should be simple, complex things possible." - Alan Kay
 
-The SBD describes the intended system before it describes the implementation.
+The MDD describes the intended system before it describes the implementation.
 Each node should answer one clear question and link to the node it refines,
 realizes, or constrains.
 
@@ -13,7 +13,7 @@ systems and broad product areas, not every refinement in the graph. Within a
 file, Markdown headings model the local hierarchy.
 
 ```text
-sbd/
+mdd/
   <system-intent>/
     intent.md
     <slice>.md
@@ -22,7 +22,7 @@ sbd/
 For example:
 
 ```text
-sbd/
+mdd/
   multiplayer-snake-game/
     intent.md
     lobby.md
@@ -41,7 +41,7 @@ answer "how does this area decompose?"
 
 ## File Format
 
-Each SBD file is Markdown with YAML frontmatter.
+Each MDD file is Markdown with YAML frontmatter.
 
 - Put file identity, type, status, and cross-file references in YAML frontmatter.
 - Put meaning, hierarchy, rationale, examples, open questions, and acceptance notes in the Markdown body.
@@ -52,7 +52,7 @@ Example:
 
 ```md
 ---
-type: sbd-slice
+type: mdd-slice
 title: Gameplay
 realizes: ./intent.md
 status:
@@ -84,7 +84,7 @@ opposite edge.
 
 ## Status And Evidence
 
-`status` describes what is known about the relationship between the SBD and the
+`status` describes what is known about the relationship between the MDD and the
 implementation. It is optional. Do not add status metadata unless it helps a
 reader or reconciler understand the current state.
 
@@ -144,9 +144,9 @@ default status.
 ### Not Implemented
 
 Use a `# Not Implemented` heading for intended behavior, intent, or constraints
-that belong in the SBD but are not implemented yet. The change-intent-reconciler
+that belong in the MDD but are not implemented yet. The change-intent-reconciler
 may add newly integrated behavior specs under this heading when a change intent
-fits the SBD but has not been implemented.
+fits the MDD but has not been implemented.
 
 Only include `# Not Implemented` if it has child headings. Do not keep an empty
 placeholder.
@@ -168,7 +168,7 @@ remove `# Not Implemented` if it no longer has children.
 ### Implementation Diverged
 
 Use a `# Implementation Diverged` heading for bugs: cases where the current
-implementation does not match the SBD's intended behavior. These entries record
+implementation does not match the MDD's intended behavior. These entries record
 observed divergence, not new product intent.
 
 Only include `# Implementation Diverged` if it has child headings. Do not keep an
@@ -203,11 +203,11 @@ Prefer semantic relationship names over generic `parent` or `children` fields.
 ## Change Intent
 
 Change intent is ephemeral. It describes why a change is being made while the
-change is being designed, reviewed, or reconciled, but it is not part of the SBD
+change is being designed, reviewed, or reconciled, but it is not part of the MDD
 repository structure.
 
 When a change is implemented, its intent should be captured in the commit
-message. The repository should contain the resulting SBD state, not a persisted
+message. The repository should contain the resulting MDD state, not a persisted
 history of proposed changes.
 
 ## File Types
@@ -228,12 +228,12 @@ Body:
 - Describe the purpose, outcome, or invariant the system should satisfy.
 - Link to the slice files that decompose the system.
 
-### SBD Slice
+### MDD Slice
 
 Frontmatter:
 
 ```yaml
-type: sbd-slice
+type: mdd-slice
 title: required
 realizes: ../intent.md
 status: optional

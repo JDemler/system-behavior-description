@@ -1,20 +1,20 @@
 {
-  "name": "system-behavior-description",
+  "name": "manifest-driven-development",
   "version": "0.1.0",
-  "description": "Agent skills and templates for maintaining System Behavior Descriptions.",
-  "guide": "SBD.md",
+  "description": "Agent skills and templates for Manifest-Driven Development.",
+  "guide": "MDD.md",
   "skills": [
-    "sbd-reducer",
-    "sbd-reconciler",
-    "sbd-debugger",
+    "mdd-reducer",
+    "mdd-reconciler",
+    "mdd-debugger",
     "change-intent-reconciler",
     "reverse-reconciliation"
   ],
   "templates": [
-    "templates/sbd/example-system"
+    "templates/mdd/example-system"
   ],
   "tools": [
-    "tools/sbd-status"
+    "tools/mdd-status"
   ],
   "targets": {
     "cursor": {

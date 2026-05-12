@@ -1,14 +1,14 @@
 ---
-type: sbd-slice
+type: mdd-slice
 title: Status Reporting
 realizes: ./intent.md
 status:
   implementation:
     status: implemented
     files:
-      - ../src/sbd_status/cli.py
-      - ../src/sbd_status/__main__.py
-      - ../sbd-status
+      - ../src/mdd_status/cli.py
+      - ../src/mdd_status/__main__.py
+      - ../mdd-status
   evidence:
     - kind: unit-test
       path: ../tests/test_cli.py
@@ -17,11 +17,11 @@ status:
 
 # Status Reporting
 
-## Behavior: The Command Scans An SBD Tree
+## Behavior: The Command Scans An MDD Tree
 
 When invoked, the command scans the directory provided with `--dir`.
 
-If `--dir` is omitted, the command scans `sbd`.
+If `--dir` is omitted, the command scans `mdd`.
 
 The scan includes Markdown files below the target directory, sorted by path.
 
@@ -67,22 +67,22 @@ When no scanned file has a non-implemented status and no implemented slice
 contains reported not-implemented behavior, the command prints:
 
 ```text
-Everything in the SBD is marked implemented.
+Everything in the MDD is marked implemented.
 ```
 
-## Behavior: Size Metrics Compare SBD To Implementation
+## Behavior: Size Metrics Compare MDD To Implementation
 
 When invoked with `--size`, the command reports nonblank LOC and byte counts for
-the scanned SBD Markdown files and for implementation files referenced by
+the scanned MDD Markdown files and for implementation files referenced by
 `status.implementation.files`.
 
-Implementation file paths are resolved relative to the SBD file that references
+Implementation file paths are resolved relative to the MDD file that references
 them.
 
-Each implementation file is counted at most once, even when multiple SBD files
+Each implementation file is counted at most once, even when multiple MDD files
 reference it.
 
-The size report includes implementation-to-SBD ratios for LOC and bytes.
+The size report includes implementation-to-MDD ratios for LOC and bytes.
 
 The report states whether each ratio meets the 10x target.
 
